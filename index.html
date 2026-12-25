@@ -173,7 +173,7 @@ $('acceso').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector
  $('error').textContent='';muestraFicha(n,cod,JSON.parse(t))};
 function muestraFicha(n,cod,f){const d=$('ficha');d.replaceChildren(el('p',n+' es','previo'),el('h2',f.personaje),el('p',f.papel,'grande'));
  const par=(t,x)=>{if(!x||!x.length)return;d.append(el('h3',t));Array.isArray(x)?d.append(mete(el('ul',null,'lista'),...x.map(y=>el('li',y)))):d.append(el('p',x))};
- if(f.frase)d.append(el('p','«'+f.frase.replace(/^[«"]|[»"]$/g,'')+'»','previo'));d.append(el('p',f.quienEres));par('Su secreto',f.secreto);par('Dónde estaba',f.coartada);par('Lo que sabe',f.sabes);par('Su misión',f.objetivos);
+ if(f.frase)d.append(el('p','«'+f.frase.replace(/^[«"]|[»"]$/g,'')+'»','previo'));d.append(el('p',f.quienEres));par('Su secreto',f.secreto);par('Dónde estaba',f.coartada);par('Lo que sabe',f.sabes);
  const g=el('form'),l=el('label','Cree su contraseña para volver a entrar desde este móvil'),i=el('input',null,'txt'),b=el('button','Guardar contraseña','btn'),m=el('p','','err');i.type='password';i.id='nueva';l.htmlFor='nueva';i.minLength=4;i.required=true;i.autocomplete='off';m.setAttribute('role','status');
  g.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{localStorage.setItem('granhotel:'+n,JSON.stringify(await cierra(cod,i.value)));m.textContent='Guardada. Su código también seguirá funcionando.';i.value=''}catch{m.textContent='Este navegador no deja guardarla. Entre siempre con su código.'}b.disabled=false};
  d.append(mete(g,l,i,b,m));$('puerta').hidden=true;d.hidden=false;dlg.scrollTop=0}
